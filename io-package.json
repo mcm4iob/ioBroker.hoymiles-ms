@@ -133,6 +133,7 @@
     "loglevel": "info",
     "tier": 3,
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "hardware",
     "compact": true,
     "connectionType": "local",

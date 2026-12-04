@@ -8,6 +8,7 @@ type Packet = typeof Packet;
 
 import { type HoymilesMsAdapter } from '../main';
 import type { MqttConnectEvent, MqttMessageEvent, MqttSubscribeEvent } from './mqtt-event-types';
+import { registerUsedResource } from './usedResources';
 
 export type MqttServerOptions = {
     port?: number;
@@ -174,6 +175,11 @@ export class MqttServer {
         await new Promise<void>((resolve, reject) => {
             this.#server.listen(this.#port, this.#network, () => {
                 this.#log.info(`MQTT server is running on ${this.#network}:${this.#port}`);
+                void registerUsedResource(
+                    this.#adapter,
+                    'tcpPort',
+                    this.#network ? { port: this.#port, bind: this.#network } : { port: this.#port },
+                );
                 resolve();
             });
             this.#server.on('error', err => reject(err));
