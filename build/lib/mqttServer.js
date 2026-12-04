@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.MqttServer = void 0;
 const node_net_1 = require("node:net");
 const mqtt_connection_1 = __importDefault(require("mqtt-connection"));
+const usedResources_1 = require("./usedResources");
 /**
  * MqttServer
  *
@@ -125,6 +126,7 @@ class MqttServer {
         await new Promise((resolve, reject) => {
             this.#server.listen(this.#port, this.#network, () => {
                 this.#log.info(`MQTT server is running on ${this.#network}:${this.#port}`);
+                void (0, usedResources_1.registerUsedResource)(this.#adapter, 'tcpPort', this.#network ? { port: this.#port, bind: this.#network } : { port: this.#port });
                 resolve();
             });
             this.#server.on('error', err => reject(err));
